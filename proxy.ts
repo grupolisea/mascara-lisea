@@ -47,6 +47,14 @@ const PAGINA_NO_MOVIL = `<!doctype html>
 
 export function proxy(request: NextRequest) {
   const userAgent = request.headers.get("user-agent") || "";
+  const ruta = request.nextUrl.pathname;
+
+  // El script del service worker lo pide el navegador por su cuenta y puede llegar
+  // sin el User-Agent del dispositivo. Es sólo un archivo de texto: se deja pasar
+  // siempre, y el bloqueo de computadoras sigue aplicando a las páginas.
+  if (ruta === "/sw.js") {
+    return NextResponse.next();
+  }
 
   if (ES_MOVIL.test(userAgent)) {
     // Pasa: el rewrite de next.config.ts lo envía a la aplicación real.
