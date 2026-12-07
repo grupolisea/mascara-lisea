@@ -11,7 +11,7 @@ export default function MaskPage() {
       }}
     >
       <iframe
-        src="https://qr-access-hub-1.emergent.host"
+        src="https://34-67-11-70.sslip.io/"
         title="Grupo Lisea"
         allow="camera; microphone; clipboard-read; clipboard-write; fullscreen"
         style={{
