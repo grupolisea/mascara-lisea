@@ -4,7 +4,7 @@ const nextConfig = {
     return [
       {
         source: "/hub/:path*",
-        destination: "https://qr-access-hub-1.emergent.host/:path*",
+        destination: "https://34-67-11-70.sslip.io/:path*",
       },
     ];
   },
